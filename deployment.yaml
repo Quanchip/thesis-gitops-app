@@ -15,6 +15,35 @@ spec:
       containers:
         - name: thesis-app
           image: qaun10052003abc/thesis-pipeline:1.0.0-20
+          env:
+            - name: DB_HOST
+              value: "192.168.1.224"
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_NAME
+              value: "myproject"
+            - name: DB_USER
+              value: "postgres"
+            - name: DB_PASSWORD
+              value: "password"
+            - name: REDIS_URL
+              value: "redis://192.168.1.224:6379/0"
+            - name: CELERY_BROKER_URL
+              value: "redis://192.168.1.224:6379/0"
+            - name: CELERY_RESULT_BACKEND
+              value: "redis://192.168.1.224:6379/0"
+            - name: MINIO_ENDPOINT
+              value: "192.168.1.224:9000"
+            - name: MINIO_ACCESS_KEY
+              value: "admin"
+            - name: MINIO_SECRET_KEY
+              value: "admin123"
+            - name: MINIO_BUCKET_NAME
+              value: "raw-logs"
+            - name: MINIO_SECURE
+              value: "false"
+            - name: SECRET_KEY
+              value: "025ee95f1b360868c969aa2e8fcb280e"
           resources:
             limits:
               memory: "256Mi"
